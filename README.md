@@ -2,7 +2,8 @@
 
 **Pós-graduação:** Ciência de Dados e Analytics — PUC-Rio  
 **Autora:** Denyse Vessio  
-**Ano:** 2026
+**Ano:** 2026  
+**Versão:** V2.0 — 14/12/2026
 
 ## Projeto
 
@@ -17,27 +18,44 @@ Análise exploratória dos focos de calor na Amazônia Legal em 2025: distribui�
 
 Os dados foram obtidos no Banco de Dados de Queimadas (BDQueimadas), disponibilizado pelo Instituto Nacional de Pesquisas Espaciais (INPE).
 
-- Período: janeiro a dezembro de 2025.
-- Base original: 76.448 registros e 13 variáveis.
-- Base delimitada: 69.958 registros do satélite AQUA_M-T.
-- Base preparada: 69.958 registros e 14 variáveis.
+- **Período:** janeiro a dezembro de 2025.
+- **Abrangência geográfica:** Amazônia Legal.
+- **Base original:** 76.448 registros e 13 variáveis.
+- **Base delimitada:** 69.958 registros do satélite AQUA_M-T.
+- **Base preparada:** 69.958 registros e 14 variáveis.
 
 Fonte: https://data.inpe.br/queimadas/bdqueimadas/
 
 ## Metodologia
 
 - Análise exploratória de dados.
+- Avaliação da qualidade e preparação dos dados.
 - Estatística descritiva.
 - Visualização de dados.
 - Coeficiente de associação de Spearman.
-- Comparação de alternativas de pré-processamento.
+- Comparação quantitativa de alternativas de modelagem.
+- Análise de sensibilidade dos valores extremos da FRP.
 - Validação da integridade dos dados.
+
+### Decisões de modelagem
+
+| Decisão | Alternativas avaliadas | Escolha final |
+|---|---|---|
+| D1 — Agregação e normalização | Contagens absolutas e percentuais mensais por estado | Percentuais normalizados, complementados pelas contagens absolutas |
+| D2 — Discretização | Intervalos fixos e intervalos definidos por quartis | Intervalos fixos de dias sem chuva |
+| D3 — Representação da FRP | Escala original e transformação logarítmica log1p | Manutenção da escala original da FRP |
+
+As três decisões foram fundamentadas em comparações quantitativas, considerando os objetivos e as limitações do estudo.
 
 ## Principais resultados
 
-- Aproximadamente 70,6% dos focos foram registrados entre agosto e novembro.
-- Foram identificadas diferenças na distribuição temporal entre os estados.
-- O coeficiente de Spearman (0,2064) indicou uma associação monotônica positiva de baixa magnitude entre dias sem chuva e FRP.
+- Aproximadamente 70,6% dos registros concentraram-se entre agosto e novembro.
+- Oito dos nove estados apresentaram seus picos de ocorrência nesse período, enquanto Roraima apresentou seu pico em março.
+- Foram analisados 65.164 registros válidos para a investigação da associação entre dias sem chuva e FRP.
+- O coeficiente de Spearman (0,2064) indicou uma associação monotônica positiva de baixa magnitude.
+- A FRP mediana aumentou de 18,70 MW para 33,90 MW entre a primeira e a última faixa de dias sem chuva.
+- O crescimento das medianas permaneceu com diferentes critérios de discretização e após a exclusão dos valores extremos na análise de sensibilidade.
+- Todos os registros da base delimitada foram preservados na base preparada.
 
 ## Tecnologias utilizadas
 
@@ -51,18 +69,22 @@ Fonte: https://data.inpe.br/queimadas/bdqueimadas/
 
 ## Reprodução da análise
 
-O notebook pode ser executado integralmente no Google Colab. O carregamento da base de dados é realizado diretamente pelo repositório, sem necessidade de arquivos locais ou credenciais.
+O notebook pode ser executado integralmente no Google Colab. A base de dados é carregada diretamente do repositório, sem necessidade de arquivos locais ou credenciais.
 
-[Acessar o notebook no Google Colab](https://colab.research.google.com/drive/12nFKrjV-zunyeSU_1e_EKieEkgxEOcuW?usp=sharing)
+- [Acessar o notebook no Google Colab](https://colab.research.google.com/drive/12nFKrjV-zunyeSU_1e_EKieEkgxEOcuW?usp=sharing)
+- [Visualizar o notebook no GitHub](MVP_Analise_de_Dados_PUC_2026.ipynb)
+- [Acessar a base de dados original](bdqueimadas_2025-01-01_2025-12-31.csv)
 
 ## Fonte e licença dos dados
 
 Os dados são de autoria do INPE — Programa Queimadas e estão disponibilizados sob a licença Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
 
-O arquivo CSV original foi preservado sem alterações. As transformações e os recortes utilizados no estudo estão documentados no notebook.
+O arquivo CSV original foi preservado sem alterações. Os recortes e as transformações utilizados no estudo estão documentados no notebook.
 
 Licença: https://creativecommons.org/licenses/by-sa/4.0/
 
 ## Considerações finais
 
-Este projeto possui finalidade acadêmica, exploratória e descritiva. Os resultados não estabelecem relações de causalidade.
+Este projeto possui finalidade acadêmica, exploratória e descritiva.
+
+Os resultados devem ser interpretados considerando o período analisado, as limitações do sensor, a disponibilidade das informações ambientais e as diferenças regionais, sem estabelecer relações de causalidade.
