@@ -71,7 +71,7 @@ As três decisões foram fundamentadas em comparações quantitativas, considera
 
 O notebook pode ser executado integralmente no Google Colab. A base de dados é carregada diretamente do repositório, sem necessidade de arquivos locais ou credenciais.
 
-- [Acessar o notebook no Google Colab](https://colab.research.google.com/drive/12nFKrjV-zunyeSU_1e_EKieEkgxEOcuW?usp=sharing)
+- [Acessar o notebook no Google Colab](https://colab.research.google.com/drive/1wEu8cV37Da69ahRlMciszaFmQOc5t5it)
 - [Visualizar o notebook no GitHub](MVP_Analise_de_Dados_PUC_2026.ipynb)
 - [Acessar a base de dados original](bdqueimadas_2025-01-01_2025-12-31.csv)
 
