@@ -1,9 +1,9 @@
 # MVP — Análise de Dados e Boas Práticas
 
-**Pós-graduação:** Ciência de Dados e Analytics — PUC-Rio  
+**Pós-graduação:** Ciência de Dados e Analytics - PUC-Rio  
 **Autora:** Denyse Vessio  
 **Ano:** 2026  
-**Versão:** V2.2 — 17/12/2026
+**Versão:** V2.2 - 17/12/2026
 
 ## Projeto
 
@@ -41,9 +41,9 @@ Fonte: [Banco de Dados de Queimadas — INPE](https://data.inpe.br/queimadas/bdq
 
 | **Decisão** | **Alternativas avaliadas** | **Escolha final** |
 | --- | --- | --- |
-| D1 — Agregação e normalização | Contagens absolutas e percentuais mensais por estado | Percentuais normalizados por estado, complementados pelas contagens absolutas |
-| D2 — Discretização | Intervalos fixos e intervalos definidos por quartis | Intervalos fixos de dias sem chuva |
-| D3 — Representação da FRP | Escala original e transformação logarítmica log1p | Manutenção da escala original da FRP |
+| D1 - Agregação e normalização | Contagens absolutas e percentuais mensais por estado | Percentuais normalizados por estado, complementados pelas contagens absolutas |
+| D2 - Discretização | Intervalos fixos e intervalos definidos por quartis | Intervalos fixos de dias sem chuva |
+| D3 - Representação da FRP | Escala original e transformação logarítmica log1p | Manutenção da escala original da FRP |
 
 As três decisões foram fundamentadas em comparações quantitativas, considerando os objetivos e as limitações do estudo.
 
@@ -77,7 +77,7 @@ O notebook pode ser executado integralmente no Google Colab. A base de dados é 
 
 ## Fonte e dados
 
-Os dados são de autoria do INPE — Programa Queimadas e estão disponibilizados sob a licença Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+Os dados são de autoria do INPE - Programa Queimadas e estão disponibilizados sob a licença Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
 
 O arquivo CSV original foi preservado sem alterações. Os recortes e as transformações utilizadas no estudo estão documentados no notebook.
 
